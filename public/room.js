@@ -224,7 +224,7 @@ socket.on('update-participants', (serverParticipants) => {
         // Participant Videos
         serverParticipants.forEach((p, idx) => {
             const vidNum = AVATAR_TO_VID[p.avatar] || 1;
-            const isSitting = idx >= 1; // Basic logic match from renderDesk
+            const isSitting = Boolean(STUDENT_DATA[idx]?.id.endsWith('s'));
             const vidFileName = isSitting ? `${vidNum}s.webm` : `${vidNum}.webm`;
             priorityUrls.push(`/vids/${vidFileName}?v=12`);
         });
@@ -237,7 +237,7 @@ socket.on('update-participants', (serverParticipants) => {
 });
 
 socket.on('room-full', () => {
-    showAlert('Room Full', 'Room is full! (Max 4 participants) 😢', () => {
+    showAlert('Room Full', 'Room is full! (Max 5 participants) 😢', () => {
         window.location.href = '/';
     });
 });
@@ -381,7 +381,8 @@ const STUDENT_DATA = [
     { id: "1", x: 0.0834, y: -0.1103, scale: 0.3757, zIndex: 1 },
     { id: "6s", x: -0.1602, y: -0.0318, scale: 0.4113, zIndex: 4 },
     { id: "1", x: -0.0673, y: -0.1023, scale: 0.3883, zIndex: 2 },
-    { id: "6s", x: 0.1643, y: -0.0266, scale: 0.4205, zIndex: 2 }
+    { id: "6s", x: 0.1643, y: -0.0266, scale: 0.4205, zIndex: 2 },
+    { id: "1", x: 0.0, y: -0.44, scale: 0.39, zIndex: 150, isGod: true }
 ];
 
 // --- AVATAR TO VID MAPPING ---
@@ -518,7 +519,10 @@ function renderDesk(participants) {
 
         const studentEl = document.createElement('div');
         const isLaptop = !data.id.endsWith('s');
-        studentEl.className = `composited-element ${isLaptop ? 'layer-student-back' : 'layer-student-front'}`;
+        const layerClass = data.isGod
+            ? 'layer-student-god'
+            : (isLaptop ? 'layer-student-back' : 'layer-student-front');
+        studentEl.className = `composited-element ${layerClass}`;
 
         const absX = DESK_DATA.x + data.x;
         const absY = DESK_DATA.y + data.y;

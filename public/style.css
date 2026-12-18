@@ -350,6 +350,32 @@ h3,
 }
 
 /* Hide original HTML specific styles */
+.layer-student-god {
+    z-index: 150;
+}
+
+.layer-student-god .student-video {
+    filter: drop-shadow(0 0 24px rgba(255, 224, 120, 0.9)) drop-shadow(0 0 55px rgba(255, 195, 70, 0.55));
+    animation: god-float 3.6s ease-in-out infinite;
+}
+
+.layer-student-god .student-label {
+    background: linear-gradient(135deg, #fff8d6, #ffe082);
+    color: #8a5a00;
+    border: 3px solid #f5b700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.65);
+}
+
+@keyframes god-float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-22px);
+    }
+}
 .desk-surface,
 .seat,
 .avatar-display,

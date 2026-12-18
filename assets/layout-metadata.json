@@ -41,6 +41,14 @@
       "scale": 0.4205,
       "flipped": true,
       "zIndex": 2
+    },
+    {
+      "id": "1",
+      "x": 0.0,
+      "y": -0.44,
+      "scale": 0.39,
+      "flipped": false,
+      "zIndex": 150
     }
   ]
 }

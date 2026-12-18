@@ -1,4 +1,4 @@
-const SHELL_CACHE_NAME = 'serenity-shell-v14';
+const SHELL_CACHE_NAME = 'serenity-shell-v16';
 const MEDIA_CACHE_NAME = 'serenity-media-v11';
 
 const AVATARS = [
@@ -15,9 +15,9 @@ const SHELL_ASSETS = [
     '/',
     '/index.html?v=12',
     '/room.html?v=12',
-    '/style.css?v=12',
+    '/style.css?v=13',
     '/landing.js?v=12',
-    '/room.js?v=12',
+    '/room.js?v=13',
     '/assets/logo.webp?v=12',
     '/assets/fav.webp?v=12'
 ];

@@ -98,7 +98,7 @@ io.on('connection', (socket) => {
 
         const room = rooms.get(roomId);
 
-        if (room.participants.length >= 4) {
+        if (room.participants.length >= 5) {
             socket.emit('room-full');
             return;
         }
